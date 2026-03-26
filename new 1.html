@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Elly 💗</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #1a1a2e, #0f0f1a);
+  color: white;
+  overflow: hidden;
+}
+
+/* GLOW EFFECT */
+h1, h2, p {
+  text-shadow: 0 0 10px rgba(255,182,193,0.7);
+}
+
+/* PASSWORD */
+#lockScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #2b2d42, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+input {
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+  margin-top: 10px;
+  outline: none;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #ff6fa5, #a0c4ff);
+  color: white;
+  margin-top: 10px;
+}
+
+/* MAIN */
+#main {
+  display: none;
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+}
+
+section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+  scroll-snap-align: start;
+}
+
+/* ENVELOPE */
+.envelope {
+  width: 220px;
+  height: 140px;
+  position: relative;
+  background: #ff8fab;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,105,180,0.6);
+}
+
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ffb3c6;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  transform-origin: top;
+  transition: transform 0.8s ease;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+/* LETTER */
+.letter {
+  max-width: 90%;
+  width: 500px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 20px;
+  height: 60vh;
+  overflow-y: auto;
+  box-shadow: 0 0 20px rgba(255,182,193,0.5);
+}
+
+/* SONG */
+.song {
+  background: rgba(255,255,255,0.1);
+  padding: 15px;
+  margin: 10px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 300px;
+}
+
+/* GALLERY */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.gallery img {
+  width: 120px;
+  margin: 8px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px pink;
+}
+
+/* HEARTS */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 18px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1;}
+  100% { transform: translateY(-110vh); opacity: 0;}
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div id="lockScreen">
+  <h2>Enter Password 💗</h2>
+  <input type="password" id="password">
+  <button onclick="checkPassword()">Enter</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<section>
+  <h1>💗 For My Baby 💙</h1>
+  <p>from: bambarambambam</p>
+  <p>to: elly my super duper gandang baby</p>
+  <button onclick="scrollToSlide(2)">click me for a surprise</button>
+</section>
+
+<section>
+  <h2 style="font-family:cursive;">wait, baka kinikilig ka na ha? 😳</h2>
+  <div class="envelope" id="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+  </div>
+  <p>press me!</p>
+</section>
+
+<section>
+  <div class="letter" id="letter"></div>
+</section>
+
+<section>
+  <h2>🎶 Playlist 🎶</h2>
+  <div class="song" onclick="openSong('https://youtu.be/vTsRP8PW0_o?si=VaISCMv2Nf0OBdaX')">It Might Be You</div>
+  <div class="song" onclick="openSong('https://youtu.be/u9raS7-NisU?si=I0Irr5AGbRhDskTM')">Daylight</div>
+  <div class="song" onclick="openSong('https://youtu.be/I_A9y1DCEx0?si=FQ6SZp6FR9Wf0wEb')">Aya</div>
+</section>
+
+<section>
+  <h2>💗 FAV PHOTOS OF US! 💗</h2>
+  <div class="gallery">
+    <img src="ellyandme.jpg">
+    <img src="ellyandi.jpg">
+    <img src="iloveelly.jpg">
+  </div>
+</section>
+
+</div>
+
+<script>
+// PASSWORD
+function checkPassword() {
+  if(document.getElementById("password").value === "oct242025") {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    startHearts();
+  } else {
+    alert("Wrong password 😭");
+  }
+}
+
+// SCROLL
+function scrollToSlide(num) {
+  document.querySelectorAll("section")[num-1].scrollIntoView();
+}
+
+// ENVELOPE OPEN
+function openEnvelope() {
+  document.getElementById("envelope").classList.add("open");
+  setTimeout(() => {
+    scrollToSlide(3);
+    startTyping();
+  }, 800);
+}
+
+// TYPING
+const message = `hi baby, i’m literally typing this habang magka-video call tayo and you’re just there scrolling sa convo natin 😭 
+HAHAHAHA ang saya mo mag-backread ha? but yeah, this is super random kasi i got bored, and at the same time, my heart just felt so full that i had to let it out.
+i just really wanna tell you how much i love you—like, in the deepest and most genuine way i know how.
+ 
+thank you for everything, baby. and i mean everything. i don’t think you fully realize
+how much you mean to me. having you in my life feels like such a rare privilege, like
+something divinely placed—parang ikaw yung blessing na hindi ko hiniling pero
+kusang dumating. your presence alone is already enough to calm me, to ground me,
+to make everything feel okay. sometimes i just sit here and think, “grabe, thank you
+Lord talaga,” because i have you.
+
+being with you is so effortlessly joyful. there’s something about you that feels like
+home—safe, warm, and constant. you make even the simplest moments feel
+meaningful. and honestly, there are times na i get speechless kasi i don’t even know
+how to articulate how happy you make me. like, what did i ever do to deserve
+someone as amazing as you?
+
+i also want to say sorry, baby, kasi i know i can be very seloso. i won’t even try to
+deny it anymore 😭 but please understand that it doesn’t come from a place of
+control—it comes from fear. fear of losing you, fear of being replaced, fear na one
+day you might realize you deserve someone better and leave. i know i shouldn’t
+think like that, but sometimes it just creeps in. so please… don’t leave me, okay? ikaw
+na kasi yung naging constant ko. you’re like oxygen to me—something i don’t just
+want, but something i need in my everyday life.
+
+and honestly, i get it. i understand why other people admire you. baby, you’re
+literally everything anyone could ever look for. your beauty—inside and out—is so
+undeniable. you’re intelligent, hardworking, kind-hearted, and you carry yourself with
+so much grace. ang galing mo sa acads, ang sipag mo, you’re such a good daughter,
+granddaughter, and friend. and you’re talented pa. like, you have this quiet
+excellence that just radiates. so yeah, i really can’t blame them for noticing you…
+pero baby, akin ka lang ha? wala akong balak makipag-share 😤 HAHAHAHAHA
+
+i hope you always remember how proud i am of you. like, sobra. i admire you more
+than you know—parang ikaw na yung standard ko sa lahat. i’ll always be here,
+supporting you in every step you take, every dream you chase. i’m your number one
+fan, your loudest cheerleader. i’ll celebrate all your wins, kahit gaano kaliit or kalaki.
+but please, don’t forget to rest too, okay? you don’t always have to push yourself to
+the limit. you’re allowed to pause. i’ll be right here, always ready to hold you when
+you need it.
+
+please take care of yourself palagi, my elly 🥺 don’t put yourself in situations na
+mahihirapan ka. i’ll always pray for your safety, your happiness, your peace. i just
+want you to be okay—always.
+
+i love you, endlessly.`;
+
+let i = 0;
+
+function startTyping() {
+  let letter = document.getElementById("letter");
+  letter.innerHTML = "";
+  i = 0;
+  typeEffect();
+}
+
+function typeEffect() {
+  let letter = document.getElementById("letter");
+  if(i < message.length) {
+    letter.innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeEffect, 18);
+  }
+}
+
+// SONG
+function openSong(link) {
+  window.open(link, "_blank");
+}
+
+// HEARTS
+function startHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 250);
+}
+</script>
+
+</body>
+</html>
